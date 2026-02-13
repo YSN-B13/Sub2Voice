@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+<div class="get-started-container">
+    <div class="page-header">
+        <h1>Get Started</h1>
+        <p>Paste your video URL below and we'll translate it from English to Arabic with natural voice output</p>
+    </div>
+    <div class="upload-section">
+        <form action="/get-started" method="POST">
+            <div class="form-group">
+                <label for="videoUrl">Video URL</label>
+                <input 
+                    type="url" 
+                    id="videoUrl" 
+                    name="videoUrl"
+                    class="url-input" 
+                    placeholder="https://www.youtube.com/watch?v=example"
+                    required
+                >
+                {% if error %}
+                <p class="error-message">{{ error }}</p>
+                {% endif %}
+            </div>
+            <div class="supported-platforms">
+                <h3>Supported Platforms</h3>
+                <div class="platforms-grid">
+                    <div class="platform-item active">YouTube</div>
+                    <div class="platform-item">Vimeo <span class="badge">Soon</span></div>
+                    <div class="platform-item">Dailymotion <span class="badge">Soon</span></div>
+                    <div class="platform-item">Facebook <span class="badge">Soon</span></div>
+                    <div class="platform-item">Instagram <span class="badge">Soon</span></div>
+                    <div class="platform-item">TikTok <span class="badge">Soon</span></div>
+                </div>
+            </div>
+            <div class="language-selection">
+                <div class="language-box">
+                    <span class="lang-label">From</span>
+                    <h4>English</h4>
+                    <p>Source language</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="language-box target">
+                    <span class="lang-label">To</span>
+                    <h4>Arabic</h4>
+                    <p>Target with voice</p>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Start Translation
+            </button>
+        </form>
+    </div>
+    <div class="features">
+        <h3>What You Get</h3>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-text">
+                    <h4>Accurate Translation</h4>
+                    <p>AI-powered translation that understands context</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎤</div>
+                <div class="feature-text">
+                    <h4>Natural Voice</h4>
+                    <p>High-quality Arabic voice synthesis</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                    <h4>Fast Processing</h4>
+                    <p>Ready in minutes, not hours</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📱</div>
+                <div class="feature-text">
+                    <h4>Multiple Formats</h4>
+                    <p>Optimized for all platforms</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

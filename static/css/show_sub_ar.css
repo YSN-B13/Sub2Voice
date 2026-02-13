@@ -1,0 +1,114 @@
+main {
+    --main-padding: 2rem;
+    --main-max-width: 1200px;
+}
+
+.translate-container {
+    max-width: var(--main-max-width);
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.translation-info {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.info-item {
+    text-align: center;
+}
+
+.info-item .label {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.info-item .value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.comparison-table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    color: white;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem;
+    align-items: center;
+}
+
+.table-row:hover {
+    background: #f8f9fa;
+}
+
+.col-time {
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.col-original {
+    padding: 0 1rem;
+    border-right: 2px solid #e9ecef;
+}
+
+.col-translated {
+    padding: 0 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+[dir="rtl"] {
+    text-align: right;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+.actions {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+    .table-header,
+    .table-row {
+        grid-template-columns: 60px 1fr 1fr;
+        font-size: 0.9rem;
+    }
+    
+    .translation-info {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

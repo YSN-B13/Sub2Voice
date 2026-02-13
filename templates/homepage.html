@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Translate English Videos to Arabic with Voice Output</h1>
+        <p>Our app makes it easy to translate English videos into Arabic, complete with natural-sounding voice output. Reach a wider audience and make your content accessible to Arabic speakers.</p>
+        <a href="{{ url_for('get_started') }}" class="hero-cta">Get Started Free</a>
+        <div class="laptop-mockup">
+            <div class="laptop-base">
+                <div class="laptop-screen">
+                    <div class="screen-content">
+                        <div class="screen-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="screen-body">
+                            <div class="video-placeholder">
+                                <div class="play-button">▶</div>
+                                <p>English → Arabic Translation</p>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="laptop-keyboard"></div>
+        </div>
+    </div>
+    <div class="hero-bg-pattern"></div>
+</section>
+{% endblock %}

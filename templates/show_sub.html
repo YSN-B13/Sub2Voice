@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+<div class="show-sub-container">
+    <div class="page-header">
+        <h1>Sub2Voice - Subtitles Preview</h1>
+        <p>Review the extracted subtitles before proceeding with translation</p>
+    </div>
+    {% if error %}
+        <div class="status-message error">
+            <h3>⚠️ {{ error }}</h3>
+            <a href="{{ url_for('get_started') }}" class="btn btn-primary">Try Another Video</a>
+        </div>
+    {% elif subtitles and subtitles.success %}
+        {% if subtitles.title %}
+        <div class="video-info">
+            <div class="video-title">{{ subtitles.title }}</div>
+            <span class="video-type type-{{ subtitles.type }}">
+                {{ subtitles.type | title }} Subtitles
+            </span>
+        </div>
+        {% endif %}
+        {% if subtitles.content and subtitles.content | length > 0 %}
+        <div class="subtitles-section">
+            <div class="subtitles-header">
+                <h2>Extracted Subtitles</h2>
+                <div class="subtitles-count">
+                    {{ subtitles.content | length }} segments
+                </div>
+            </div>
+            <div class="subtitle-list">
+                {% for subtitle in subtitles.content %}
+                <div class="subtitle-item">
+                    <div class="subtitle-number">{{ loop.index }}</div>
+                    <div class="subtitle-content">
+                        <div class="subtitle-time">
+                            {{ subtitle.start | format_time }} → {{ subtitle.end | format_time }}
+                        </div>
+                        <div class="subtitle-text">{{ subtitle.text }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="actions">
+            <h3>Ready to translate?</h3>
+            <p>We found {{ subtitles.content | length }} subtitle segments.</p>
+            <form method="POST" action="{{ url_for('translate_sub') }}">
+                <button type="submit" class="btn btn-primary">
+                    🌐 Start Arabic Translation
+                </button>
+            </form>
+            <a href="{{ url_for('get_started') }}" class="btn btn-secondary">
+                ← Choose Different Video
+            </a>
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="status-message error">
+            <h3>🔍 No Video Provided</h3>
+            <a href="{{ url_for('get_started') }}" class="btn btn-secondary">Back to Upload</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ title if title else "Sub2Voice" }}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+        {% if css_file %}
+            <link rel="stylesheet" href="{{ url_for('static', filename='css/' + css_file + '.css') }}"/>
+        {% endif %}
+        {% block head %}
+        {% endblock %}
+    </head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="{{ url_for('homepage') }}">Sub2Voice</a></div>
+            <ul class="nav-links">
+                <li><a href="#how-it-works">How it works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+                {% if request.endpoint == 'homepage' %}
+                    <li><a href="{{ url_for('get_started') }}" class="get-started-btn">Get Started</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+    <footer>
+        <div class="footer-links">
+            <a href="#terms">Terms of Service</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+        <p class="footer-text">© 2026 Sub2Voice. All rights reserved.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+</body>
+</html>

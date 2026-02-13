@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+<div class="translate-container">
+    <div class="page-header">
+        <h1>Arabic Translation</h1>
+        {% if subtitles_to_arabic and not error %}
+            <p>✅ Translation completed successfully</p>
+        {% elif error %}
+            <p>❌ Translation failed</p>
+        {% else %}
+            <p>Processing your request...</p>
+        {% endif %}
+    </div>
+    {% if error %}
+        <div class="status-message error">
+            <h3>⚠️ Translation Error</h3>
+            <p>{{ error }}</p>
+            <div class="actions">
+                <a href="{{ url_for('show_sub', video_url=session.get('video_url', '')) }}" class="btn btn-primary">
+                    ← Back to Subtitles
+                </a>
+                <a href="{{ url_for('get_started') }}" class="btn btn-secondary">
+                    New Video
+                </a>
+            </div>
+        </div>
+    {% elif subtitles_to_arabic and subtitles_to_arabic.translation_status == 'completed' %}
+        <div class="translation-info">
+            <div class="info-item">
+                <span class="label">Original:</span>
+                <span class="value">English</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Translated:</span>
+                <span class="value">Arabic</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Segments:</span>
+                <span class="value">{{ subtitles_to_arabic.content | length }}</span>
+            </div>
+        </div>
+        <div class="comparison-table">
+            <div class="table-header">
+                <div class="col-time">Time</div>
+                <div class="col-original">English</div>
+                <div class="col-translated">Arabic</div>
+            </div>
+            {% for i in range(subtitles.content | length) %}
+            <div class="table-row">
+                <div class="col-time">
+                    {{ subtitles.content[i].start | format_time }}
+                </div>
+                <div class="col-original">
+                    {{ subtitles.content[i].text }}
+                </div>
+                <div class="col-translated" dir="rtl" lang="ar">
+                    {{ subtitles_to_arabic.content[i].text }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="actions">
+            <h3>Next Step: Voice Generation</h3>
+            <p>Generate natural Arabic voiceover from these translated subtitles.</p>
+            <form method="POST" action="#">
+                <button type="submit" class="btn btn-primary">
+                    🎤 Generate Arabic Voice
+                </button>
+            </form>
+            <a href="{{ url_for('show_sub', video_url=session.get('video_url', '')) }}" class="btn btn-secondary">
+                ← Review Original
+            </a>
+        </div>
+    {% else %}
+        <div class="status-message info">
+            <h3>⏳ Processing</h3>
+            <p>Please wait while we translate your subtitles...</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
