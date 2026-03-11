@@ -1,4 +1,9 @@
 temp_subtitles/
+*.mp3
+test.py
+*.wav
+TTS.py
+
 
 # Python
 __pycache__/

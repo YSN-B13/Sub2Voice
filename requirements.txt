@@ -1,0 +1,5 @@
+flask
+yt-dlp
+google-generativeai
+python-dotenv
+soundfile
